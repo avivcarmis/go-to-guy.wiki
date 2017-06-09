@@ -11,21 +11,32 @@ Each monitoring profile has a list of [Servers](https://github.com/avivcarmis/bl
 An example hierarchy looks like this:
 ```
 + Profile - (e.g. 'A Cool Application I Own')
-   + Server - (e.g. 'Staging')
-      + Meter - (e.g. 'Read Users From DB Execution Time Graph')
-      + Meter - (e.g. 'Endpoint Execution Time Comparison Table')
-   + Server - (e.g. 'Production 1')
-      + Meter - (e.g. 'Endpoint Execution Time Comparison Table')
-   + Server - (e.g. 'Production 2')
-      + Meter - (e.g. 'Endpoint Execution Time Comparison Table')
+  + Server - (e.g. 'Staging')
+    + Meter - (e.g. 'Read Users From DB Execution Time Graph')
+    + Meter - (e.g. 'Endpoint Execution Time Comparison Table')
+  + Server - (e.g. 'Production 1')
+    + Meter - (e.g. 'Endpoint Execution Time Comparison Table')
+  + Server - (e.g. 'Production 2')
+    + Meter - (e.g. 'Endpoint Execution Time Comparison Table')
 + Profile - (e.g. 'Another Application I Own')
-   + Server - (e.g. 'Dev')
-      + Meter - (e.g. 'Endpoint Execution Time Pie Chart')
-   + Server - (e.g. 'Production')
-      + Meter - (e.g. 'Endpoint Execution Time Pie Chart')
+  + Server - (e.g. 'Dev')
+    + Meter - (e.g. 'Endpoint Execution Time Pie Chart')
+  + Server - (e.g. 'Production')
+    + Meter - (e.g. 'Endpoint Execution Time Pie Chart')
 ```
 
 ### Monitoring Profile
+A Monitoring Profile representns an application you would like to monitor, and contains the entire stack of servers you would like to monitor.
+To register a new Monitoring Profile navigate to login screen (new users should arrive at this screen when opening the app, existing users which already have an active profile should click the profile avatar on the top right corner and click `Sign Out` [Image 1 below]).
+
+[[4]][Io]
+
+![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-log-out.jpg)
+[Image 1 - Log out of BlurMonitor]
+
+When in the login screen choose the `Create Profile` option. Then you'll be prompted to customize the profile avatar, and enter a profile name. When done, you'll be navigated to start customizing the profile servers and meters.
+
+To edit or to remove an existing Monitoring profile, click the profile avatar on the top right corner and then click `Profile` [Image 1 above]).
 
 ### Server
 
@@ -40,3 +51,8 @@ An example hierarchy looks like this:
 ##### Single Value Monitor
 
 ### Managing BlurMonitor Data
+
+[Io]: https://avivcarmis.github.io/blur-monitor/assets/img/app/avatar/jim.png "Bla bla bla"
+
+
+fsdfsd
