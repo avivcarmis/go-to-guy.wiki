@@ -29,14 +29,17 @@ An example hierarchy looks like this:
 A Monitoring Profile representns an application you would like to monitor, and contains the entire stack of servers you would like to monitor.
 To register a new Monitoring Profile navigate to login screen (new users should arrive at this screen when opening the app, existing users which already have an active profile should click the profile avatar on the top right corner and click `Sign Out` [Image 1 below]).
 
+When in the login screen choose the `Create Profile` option. Then you'll be prompted to customize the profile avatar, and enter a profile name. When done, you'll be navigated to start customizing the profile servers and meters.
+
+To edit or to remove an existing Monitoring profile, click the profile avatar on the top right corner and then click `Profile` [Image 1 below]).
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-log-out.jpg)
 [Image 1 - Log out of BlurMonitor]
 
-When in the login screen choose the `Create Profile` option. Then you'll be prompted to customize the profile avatar, and enter a profile name. When done, you'll be navigated to start customizing the profile servers and meters.
-
-To edit or to remove an existing Monitoring profile, click the profile avatar on the top right corner and then click `Profile` [Image 1 above]).
-
 ### Server
+A Server entity represents a single machine in an application you would like to monitor. When editing application servers, you may add homogeneous and non-homogeneous servers. For example, you may add `Production 1`, `Production 2`, `Production 3` which run the same processes and are monitored the same way (have the same meters), but you may additionally add `DB Machine 1` which produces entirely different monitoring data.
+
+Each server you would like to monitor should initialy have endpoint...
 
 ### Meters
 
