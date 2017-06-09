@@ -29,8 +29,6 @@ An example hierarchy looks like this:
 A Monitoring Profile representns an application you would like to monitor, and contains the entire stack of servers you would like to monitor.
 To register a new Monitoring Profile navigate to login screen (new users should arrive at this screen when opening the app, existing users which already have an active profile should click the profile avatar on the top right corner and click `Sign Out` [Image 1 below]).
 
-[[4]][Io]
-
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-log-out.jpg)
 [Image 1 - Log out of BlurMonitor]
 
@@ -51,8 +49,3 @@ To edit or to remove an existing Monitoring profile, click the profile avatar on
 ##### Single Value Monitor
 
 ### Managing BlurMonitor Data
-
-[Io]: https://avivcarmis.github.io/blur-monitor/assets/img/app/avatar/jim.png "Bla bla bla"
-
-
-fsdfsd
