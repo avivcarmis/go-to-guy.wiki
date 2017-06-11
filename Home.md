@@ -154,15 +154,20 @@ Let's further explain each type of meter below.
 
 ###### Histogram Graph
 Histogram graph is probably the most popular meter when dealing with numeric values. It accumulates numeric values and generates a graph showing each values as a function of time.
+
 <a name="image-7"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-graph-chart.jpg)
+
 [Image 7 - BlurMonitor Histogram Graph].
 
 When configuring a meter to be of type `Histogram Graph`, we first may choose the max history of the graph, meaning, what is the span of the X axis of the graph, which represents time. Then we further configure the participants of the graph. Each participant generates a single line or multiple lines in the graph, depending on the participant type. Let's show it by two examples:
 - If we want to measure the execution time of our `getUserById` endpoint [[see example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#example-json "see example JSON above")], then we add a new participant, set it's type to be `Single Line`, give it a name (e.g. `getUserById execution time`), and then set it's participant data to it's JSON path (i.e. `endpoints`.`getUserById`.`meanExecutionTime`).
 
 This will generate a graph showing a single line - which represents the execution time of `getUserById` endpoint over time, and should look like that:
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-graph-chart.jpg)
+
 - If we want to measure the execution time of all the endpoints [[see example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#example-json "see example JSON above")], then we add a new participant, set it's type to be `Multiple Lines`, then we configure the following:
 	- Participant Collection Path - a JSON path to the collection of entries that we want to represent in the graph. In our case, simply the `endpoints` collection [[see image 5 above](https://github.com/avivcarmis/blur-monitor/wiki#image-5 "see image 5 above")].
 	- Participant Title Path - a JSON path from a single entry to it's corresponding title. In our case, simply the key of the entry [[see image 6 above](https://github.com/avivcarmis/blur-monitor/wiki#image-6 "see image 6 above")].
@@ -173,6 +178,7 @@ This will generate a graph showing a single line - which represents the executio
 The whole process should resemble the prototyping process discussed above.
 
 This will generate a graph showing a 2 lines - each represents the execution time it's corresponding endpoint, over time. The result should look like this:
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/example-multiple-line-graph-participant.jpg)
 
 You may add as many participants as you like.
@@ -185,16 +191,22 @@ Note that a graph may inhabit both single line and multiple line participants at
 
 ###### Pie Chart
 Pie chart is a simple and intuitive way to visually compare numeric values in your stack.
+
 <a name="image-8"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-pie-chart.jpg)
+
 [Image 8 - BlurMonitor Pie Chart].
 
 When configuring a meter to be of type `Pie Chart`, we should further configure the participants of the chart. Like with `Histogram Graph` participants, a pie chart participant may either be of type `Single Line` or `Multiple Lines`. More info on the [Histogram Graph section](https://github.com/avivcarmis/blur-monitor/wiki#histogram-graph "Histogram Graph section").
 
 ###### Data Table
 Data table is BlurMonitor most dynamic meter. It allows all data types (not only numeric), additionally it allows multiple entries (as the table rows), and monitoring of multiple data pieces for each entry (as the table columns).
+
 <a name="image-9"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-data-table.jpg)
+
 [Image 9 - BlurMonitor Data Table].
 
 Let's show an example of spreading our whole endpoint data from the [above JSON example](https://github.com/avivcarmis/blur-monitor/wiki#example-json "above JSON example").
@@ -207,9 +219,13 @@ After creating a new meter, set it's type to `Data Table`. Then you should confi
 The result should look like [image 9 above](https://github.com/avivcarmis/blur-monitor/wiki#image-9 "image 9 above").
 
 ###### Single Value Monitor
-The simplest meter of BlurMonitor, Single Value Monitor simply shows some value from the server response. For example, let's create a meter showing the current server version. To that end, create a new meter, set it's type to `Single Value Monitor`, and set it's data path to simply be `serverVersion` [see example JSON above]. The result should look like this:
+The simplest meter of BlurMonitor, Single Value Monitor simply shows some value from the server response. For example, let's create a meter showing the current server version. To that end, create a new meter, set it's type to `Single Value Monitor`, and set it's data path to simply be `serverVersion` [[see example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#example-json "see example JSON above")]. 
+The result should look like this:
+
 <a name="image-10"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-single-value-monitor.jpg)
+
 [Image 10 - BlurMonitor Single Value Monitor].
 
 Note that you may add an optional prefix or suffix to the resulted value. This allows you to specify various measuring units, correncies, etc...
