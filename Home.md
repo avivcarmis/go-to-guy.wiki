@@ -78,15 +78,21 @@ Inside the editing page, managing of servers is done via context menu (right mou
 
 Editing a server is pretty straightforward - you should name the server, specify the full path to the HTTP endpoint which produces the JSON, and set the monitoring refresh rate.
 The refresh rate determines the interval in which the monitor prompts the server for data update. The lower number your choose, the higher the interval is, the faster the monitoring data is updates, but also the more pressure you put on the server. This is up to you to decide. [[see image 3 below for a full example](https://github.com/avivcarmis/blur-monitor/wiki#image-3 "see image 3 below for a full example")].
+
 <a name="image-3"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-server-edit-example.jpg)
+
 [Image 3 - An example server configuration].
 
 Don't forget to save the changes before moving on.
 
 Once you've configured a server, it will be automatically monitored to determine whether it is up or down in any given moment. This test is simply done by sending an HTTP request to the specified server URL. If the server responds, BlurMonitor considers it to be up, otherwise it is down. This indication appears at all time near the server name on the left menu [[see image 4 below](https://github.com/avivcarmis/blur-monitor/wiki#image-4 "see image 4 below")]. When a server goes down or up, an additional message appears on the right top corner.
+
 <a name="image-4"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-server-status-example.jpg)
+
 [Image 4 - Server status indication, `Server 1` is up, `Server 2` is down].
 
 Now let's move on to editing meters.
@@ -128,11 +134,17 @@ To generate a prototype meter instead of a simple meter, choose the `Is Prototyp
 In our [example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#example-json "example JSON above"), if we want to define a prototype meter to correspond to all of the server endpoints, we should choose:
 - **Collection Path** - simply the `endpoints` collection [[see image 5 below](https://github.com/avivcarmis/blur-monitor/wiki#image-5 "see image 5 below")].
 - **Title Path** - simply the key of the entry [[see image 6 below](https://github.com/avivcarmis/blur-monitor/wiki#image-6 "see image 6 below")].
+
 <a name="image-5"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-choosing-json-endpoint-collection.jpg)
+
 [Image 5 - Choosing the `endpoint` collection from the JSON].
+
 <a name="image-6"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-choosing-json-entry-key.jpg)
+
 [Image 6 - Choosing the entry key from the JSON].
 
 That's it! Your prototype is good to go. Now let's finish configuring the meter.
