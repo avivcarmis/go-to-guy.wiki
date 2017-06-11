@@ -36,11 +36,10 @@ When in the login screen choose the `Create Profile` option. Then you'll be prom
 
 To edit or to remove an existing Monitoring profile, click the profile avatar on the top right corner and then click `Profile` [[see image 1 below](https://github.com/avivcarmis/blur-monitor/wiki#image-1 "see image 1 below")]).
 
-<a name="image-1"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-log-out.jpg)
 
 [Image 1 - Log out of BlurMonitor].
-
+<a name="image-1"/>
 
 ---
 ### Server
