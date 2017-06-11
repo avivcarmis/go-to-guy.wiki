@@ -35,9 +35,9 @@ To register a new Monitoring Profile navigate to login screen (new users should 
 When in the login screen choose the `Create Profile` option. Then you'll be prompted to customize the profile avatar, and enter a profile name. When done, you'll be navigated to start customizing the profile servers and meters.
 
 To edit or to remove an existing Monitoring profile, click the profile avatar on the top right corner and then click `Profile` [[see image 1 below](https://github.com/avivcarmis/blur-monitor/wiki#image-1 "see image 1 below")]).
-
+<a name="image-1"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-log-out.jpg)
-[<span id="image-1"/>Image 1 - Log out of BlurMonitor].
+[Image 1 - Log out of BlurMonitor].
 
 
 ---
@@ -45,7 +45,7 @@ To edit or to remove an existing Monitoring profile, click the profile avatar on
 A Server entity represents a single machine in an application you would like to monitor. When editing application servers, you may add homogeneous and non-homogeneous servers. For example, you may add `Production 1`, `Production 2`, `Production 3` which run the same processes and are monitored the same way (have the same meters), but you may additionally add `DB Machine 1` which produces entirely different monitoring data.
 
 Each server you would like to monitor should produce JSON via HTTP. This is the way BlurMonitor communicates with it. In this entire tutorial, let's consider the following as an example JSON structure produced from a server:
-<span id="example-json"/>
+<a name="example-json"/>
 ```json
 {
   "endpoints": {
@@ -66,20 +66,20 @@ Additionally, let's consider we have a local server running, providing this JSON
 First, let's navigate to the edit page. BlurMonitor's edit page is where you add new servers and meters, and where you modify and remove existing ones. To navigate to this page, simply click `New Server` on the left menu, or `Edit This Server` button at the top of your server monitor page.
 
 Inside the editing page, managing of servers is done via context menu (right mouse click or long press on mobile devices) - there you're able to add, clone and remove servers to your profile [[see image 2 below](https://github.com/avivcarmis/blur-monitor/wiki#image-2 "see image 2 below")].
-<span id="image-2"/>
+<a name="image-2"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-servers-context-menu.jpg)
 [Image 2 - Servers context menu].
 
 Editing a server is pretty straightforward - you should name the server, specify the full path to the HTTP endpoint which produces the JSON, and set the monitoring refresh rate.
 The refresh rate determines the interval in which the monitor prompts the server for data update. The lower number your choose, the higher the interval is, the faster the monitoring data is updates, but also the more pressure you put on the server. This is up to you to decide. [[see image 3 below for a full example](https://github.com/avivcarmis/blur-monitor/wiki#image-3 "see image 3 below for a full example")].
-<span id="image-3"/>
+<a name="image-3"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-server-edit-example.jpg)
 [Image 3 - An example server configuration].
 
 Don't forget to save the changes before moving on.
 
 Once you've configured a server, it will be automatically monitored to determine whether it is up or down in any given moment. This test is simply done by sending an HTTP request to the specified server URL. If the server responds, BlurMonitor considers it to be up, otherwise it is down. This indication appears at all time near the server name on the left menu [[see image 4 below](https://github.com/avivcarmis/blur-monitor/wiki#image-4 "see image 4 below")]. When a server goes down or up, an additional message appears on the right top corner.
-<span id="image-4"/>
+<a name="image-4"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-server-status-example.jpg)
 [Image 4 - Server status indication, `Server 1` is up, `Server 2` is down].
 
@@ -122,10 +122,10 @@ To generate a prototype meter instead of a simple meter, choose the `Is Prototyp
 In our [example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#example-json "example JSON above"), if we want to define a prototype meter to correspond to all of the server endpoints, we should choose:
 - **Collection Path** - simply the `endpoints` collection [[see image 5 below](https://github.com/avivcarmis/blur-monitor/wiki#image-5 "see image 5 below")].
 - **Title Path** - simply the key of the entry [[see image 6 below](https://github.com/avivcarmis/blur-monitor/wiki#image-6 "see image 6 below")].
-<span id="image-5"/>
+<a name="image-5"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-choosing-json-endpoint-collection.jpg)
 [Image 5 - Choosing the `endpoint` collection from the JSON].
-<span id="image-6"/>
+<a name="image-6"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-choosing-json-entry-key.jpg)
 [Image 6 - Choosing the entry key from the JSON].
 
@@ -136,7 +136,7 @@ Let's further explain each type of meter below.
 
 ###### Histogram Graph
 Histogram graph is probably the most popular meter when dealing with numeric values. It accumulates numeric values and generates a graph showing each values as a function of time.
-<span id="image-7"/>
+<a name="image-7"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-graph-chart.jpg)
 [Image 7 - BlurMonitor Histogram Graph].
 
@@ -167,7 +167,7 @@ Note that a graph may inhabit both single line and multiple line participants at
 
 ###### Pie Chart
 Pie chart is a simple and intuitive way to visually compare numeric values in your stack.
-<span id="image-8"/>
+<a name="image-8"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-pie-chart.jpg)
 [Image 8 - BlurMonitor Pie Chart].
 
@@ -175,7 +175,7 @@ When configuring a meter to be of type `Pie Chart`, we should further configure 
 
 ###### Data Table
 Data table is BlurMonitor most dynamic meter. It allows all data types (not only numeric), additionally it allows multiple entries (as the table rows), and monitoring of multiple data pieces for each entry (as the table columns).
-<span id="image-9"/>
+<a name="image-9"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-data-table.jpg)
 [Image 9 - BlurMonitor Data Table].
 
@@ -190,7 +190,7 @@ The result should look like [image 9 above](https://github.com/avivcarmis/blur-m
 
 ###### Single Value Monitor
 The simplest meter of BlurMonitor, Single Value Monitor simply shows some value from the server response. For example, let's create a meter showing the current server version. To that end, create a new meter, set it's type to `Single Value Monitor`, and set it's data path to simply be `serverVersion` [see example JSON above]. The result should look like this:
-<span id="image-10"/>
+<a name="image-10"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-single-value-monitor.jpg)
 [Image 10 - BlurMonitor Single Value Monitor].
 
