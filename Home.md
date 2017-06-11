@@ -29,7 +29,7 @@ An example hierarchy looks like this:
 
 ---
 ### Monitoring Profile
-A Monitoring Profile representns an application you would like to monitor, and contains the entire stack of servers you would like to monitor.
+A Monitoring Profile represents an application you would like to monitor, and contains the entire stack of servers you would like to monitor.
 To register a new Monitoring Profile navigate to login screen (new users should arrive at this screen when opening the app, existing users which already have an active profile should click the profile avatar on the top right corner and click `Sign Out` [see image 1 below]).
 
 When in the login screen choose the `Create Profile` option. Then you'll be prompted to customize the profile avatar, and enter a profile name. When done, you'll be navigated to start customizing the profile servers and meters.
@@ -91,7 +91,7 @@ Now let's move on to editing meters.
 A BlurMonitor meter is what actually shows the data your server expose. BlurMonitor provides a few types of meters, each suited for different analytical needs:
 - **Histogram Graph** - accumulates numeric data into a histogram graph chart.
 - **Pie Chart** - showing a latest consumed numeric data in a comparison pie chart.
-- **Data Table** - showing any latest consumed data accross multiple records.
+- **Data Table** - showing any latest consumed data across multiple records.
 - **Single Value Monitor** - showing any single value from the latest consumed data.
 
 More on each below.
@@ -108,10 +108,10 @@ Editing a meter enables you first to specify:
 
 Each type you choose, allow you to further configure the meter, depending on the meter type.
 
-Before we move on to explaining the different meter types, let's disscuss this `prototype` option mentioned above.
+Before we move on to explaining the different meter types, let's discuss this `prototype` option mentioned above.
 
 ##### Meter as a Prototype
-A BlurMonitor meter can simply generate a single monitor (that is, a graph, a table, etc...), or alternatively, a monitor for each instance in a collection from your exposed JSON data. For example, you can generatea single graph showing the execution time of some endpoint, or alternatively you can generate a graph showing the execution time of each of your exposed endpoints. This way, you don't have to manually define a new graph each time you add a new resource to your application (in our example, a new endpoint), but rather let BlurMonitor analyze the exposed JSON, look for the collection, and then generate a graph for each corresponding entry.
+A BlurMonitor meter can simply generate a single monitor (that is, a graph, a table, etc...), or alternatively, a monitor for each instance in a collection from your exposed JSON data. For example, you can generate a single graph showing the execution time of some endpoint, or alternatively you can generate a graph showing the execution time of each of your exposed endpoints. This way, you don't have to manually define a new graph each time you add a new resource to your application (in our example, a new endpoint), but rather let BlurMonitor analyze the exposed JSON, look for the collection, and then generate a graph for each corresponding entry.
 
 To generate a prototype meter instead of a simple meter, choose the `Is Prototype` option, and then define the following:
 - The JSON path to the target collection
@@ -119,7 +119,7 @@ To generate a prototype meter instead of a simple meter, choose the `Is Prototyp
 - Optional prefix to the resulted title
 - Optional suffix to the resulted title
 
-In our example JSON above, if we wan't to define a prototype meter to correspond to all of the server endpoints, we should choose:
+In our example JSON above, if we want to define a prototype meter to correspond to all of the server endpoints, we should choose:
 - **Collection Path** - simply the `endpoints` collection [see image 5 below].
 - **Title Path** - simply the key of the entry [see image 6 below].
 
@@ -160,7 +160,7 @@ Note the difference between adding multiple participants vs. adding a multiple l
 - Adding a multiple line participant - generates a graph with lines, each corresponds to a single endpoint, if we are to add a new endpoint in the future, it *will* appear in the graph automatically.
 - Prototyping the whole meter - if we are to prototype the meter, set it's prototype collection to be the `endpoints` collection, and add one participant of type `Single Line` which represents the execution time of the endpoint, it will result in multiple *meters*, each being a graph with one line, representing the execution time of the meter endpoint.
 
-Note that a graph may inhebit both single line and multiple line participants at the same time.
+Note that a graph may inhabit both single line and multiple line participants at the same time.
 
 ###### Pie Chart
 Pie chart is a simple and intuitive way to visually compare numeric values in your stack.
