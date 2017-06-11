@@ -10,3 +10,5 @@
 		- [Data Table](https://github.com/avivcarmis/blur-monitor/wiki#data-table "Data Table")
 		- [Single Value Monitor](https://github.com/avivcarmis/blur-monitor/wiki#single-value-monitor "Single Value Monitor")
 - [Managing BlurMonitor Data](https://github.com/avivcarmis/blur-monitor/wiki#managing-blurmonitor-data "Managing BlurMonitor Data")
+	- [Export BlurMonitor Data](https://github.com/avivcarmis/blur-monitor/wiki#export-blurmonitor-data "Export BlurMonitor Data")
+	- [Import BlurMonitor Data](https://github.com/avivcarmis/blur-monitor/wiki#import-blurmonitor-data "Import BlurMonitor Data")
