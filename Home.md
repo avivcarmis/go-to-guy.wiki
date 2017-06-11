@@ -194,3 +194,12 @@ Note that you may add an optional prefix or suffix to the resulted value. This a
 
 ---
 ### Managing BlurMonitor Data
+BlurMonitor is a client side application. This means that no data is stored on any server. Your monitoring profiles and their configuration are stored locally using [HTML5 Web Storage](https://www.google.co.il/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiJh7rLsKzUAhVB1RoKHRIXDWMQFggmMAA&url=https%3A%2F%2Fwww.w3schools.com%2Fhtml%2Fhtml5_webstorage.asp&usg=AFQjCNEZkSNg7SD0ortJ3k-9y2RmD82lHA&sig2=OKk-0DLJKAXH0Vm6eqlrYA "HTML5 Web Storage"). That means that you cannot access your profiles from another machine, unless you've explicitly created them. To help with that, BlurMonitor allows you to import and export your data to be saved as a file or as plain text. BlurMonitor exported data is represented as JSON and it's really straightforward.
+
+###### Export BlurMonitor Data
+To export BlurMonitor data, either click the export button on the login screen or on the bottom of the left menu on any other screen.
+BlurMonitor allows you to export data either as a downloaded file, or to copy the data as text. The latter may be used when sending via mail for example.
+
+###### Import BlurMonitor Data
+To import data on BlurMonitor, either click the import button on the login screen or on the bottom of the left menu on any other screen.
+Then either use your exported data file, or paste your exported data text to import all profiles to the BlurMonitor app on your local machine.
