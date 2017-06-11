@@ -4,7 +4,7 @@ BlurMonitor is a web application aimed to provide dynamic tools for live status 
 BlurMonitor connects to your servers via any endpoint providing JSON response which contains data you would like to expose. In turn, this consumed JSON data is used to determine whether the server is up or down, and to visualize monitoring using [histogram graphs](https://github.com/avivcarmis/blur-monitor/wiki#histogram-graph "histogram graphs"), [pie charts](https://github.com/avivcarmis/blur-monitor/wiki#pie-chart "pie charts"), [data tables](https://github.com/avivcarmis/blur-monitor/wiki#data-table "data tables") and [single value monitors](https://github.com/avivcarmis/blur-monitor/wiki#single-value-monitor "single value monitors").
 
 ---
-### Introduction
+## Introduction
 BlurMonitor provides a simple hierarchy to monitor applications.
 Each application you would like to monitor should have it's own registered [Monitoring Profile](https://github.com/avivcarmis/blur-monitor/wiki#monitoring-profile "Monitoring Profile").
 Each monitoring profile has a list of [Servers](https://github.com/avivcarmis/blur-monitor/wiki#server "Servers"), each server has different [Meters](https://github.com/avivcarmis/blur-monitor/wiki#meters "Meters"). A meter can be, for example, a histogram graph, or a data table.
@@ -28,7 +28,7 @@ An example hierarchy looks like this:
 
 
 ---
-### Monitoring Profile
+## Monitoring Profile
 A Monitoring Profile represents an application you would like to monitor, and contains the entire stack of servers you would like to monitor.
 To register a new Monitoring Profile navigate to login screen (new users should arrive at this screen when opening the app, existing users which already have an active profile should click the profile avatar on the top right corner and click `Sign Out` [[see image 1 below](https://github.com/avivcarmis/blur-monitor/wiki#image-1 "see image 1 below")]).
 
@@ -44,7 +44,7 @@ To edit or to remove an existing Monitoring profile, click the profile avatar on
 
 
 ---
-### Server
+## Server
 A Server entity represents a single machine in an application you would like to monitor. When editing application servers, you may add homogeneous and non-homogeneous servers. For example, you may add `Production 1`, `Production 2`, `Production 3` which run the same processes and are monitored the same way (have the same meters), but you may additionally add `DB Machine 1` which produces entirely different monitoring data.
 
 Each server you would like to monitor should produce JSON via HTTP. This is the way BlurMonitor communicates with it. In this entire tutorial, let's consider the following as an example JSON structure produced from a server:
@@ -99,7 +99,7 @@ Now let's move on to editing meters.
 
 
 ---
-### Meters
+## Meters
 A BlurMonitor meter is what actually shows the data your server expose. BlurMonitor provides a few types of meters, each suited for different analytical needs:
 - **Histogram Graph** - accumulates numeric data into a histogram graph chart.
 - **Pie Chart** - showing a latest consumed numeric data in a comparison pie chart.
@@ -122,7 +122,7 @@ Each type you choose, allow you to further configure the meter, depending on the
 
 Before we move on to explaining the different meter types, let's discuss this `prototype` option mentioned above.
 
-##### Meter as a Prototype
+### Meter as a Prototype
 A BlurMonitor meter can simply generate a single monitor (that is, a graph, a table, etc...), or alternatively, a monitor for each instance in a collection from your exposed JSON data. For example, you can generate a single graph showing the execution time of some endpoint, or alternatively you can generate such a graph for each of your exposed endpoints. This way, you don't have to manually define a new graph each time you add a new resource to your application (in our example, a new endpoint), but rather let BlurMonitor analyze the exposed JSON, look for the collection, and then generate a graph for each corresponding entry.
 
 To generate a prototype meter instead of a simple meter, choose the `Is Prototype` option, and then define the following:
@@ -149,10 +149,10 @@ In our [example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#exam
 
 That's it! Your prototype is good to go. Now let's finish configuring the meter.
 
-##### Meter Types
+### Meter Types
 Let's further explain each type of meter below.
 
-###### Histogram Graph
+#### Histogram Graph
 Histogram graph is probably the most popular meter when dealing with numeric values. It accumulates numeric values and generates a graph showing each values as a function of time.
 
 <a name="image-7"/>
@@ -189,7 +189,7 @@ Note the difference between adding multiple participants vs. adding a multiple l
 
 Note that a graph may inhabit both single line and multiple line participants at the same time.
 
-###### Pie Chart
+#### Pie Chart
 Pie chart is a simple and intuitive way to visually compare numeric values in your stack.
 
 <a name="image-8"/>
@@ -200,7 +200,7 @@ Pie chart is a simple and intuitive way to visually compare numeric values in yo
 
 When configuring a meter to be of type `Pie Chart`, we should further configure the participants of the chart. Like with `Histogram Graph` participants, a pie chart participant may either be of type `Single Line` or `Multiple Lines`. More info on the [Histogram Graph section](https://github.com/avivcarmis/blur-monitor/wiki#histogram-graph "Histogram Graph section").
 
-###### Data Table
+#### Data Table
 Data table is BlurMonitor most dynamic meter. It allows all data types (not only numeric), additionally it allows multiple entries (as the table rows), and monitoring of multiple data pieces for each entry (as the table columns).
 
 <a name="image-9"/>
@@ -218,7 +218,7 @@ After creating a new meter, set it's type to `Data Table`. Then you should confi
 - Columns - now we may configure the columns of the table. Let's add a new column by clicking `Add Column`. Then name our first column `Execution Time`, and choose `Column Cell Data` to simply be `meanExecutionTime` so it would show the execution time of each row. Then, let's another column, name it `Rate` and choose the path to be `meanRate`.
 The result should look like [image 9 above](https://github.com/avivcarmis/blur-monitor/wiki#image-9 "image 9 above").
 
-###### Single Value Monitor
+#### Single Value Monitor
 The simplest meter of BlurMonitor, Single Value Monitor simply shows some value from the server response. For example, let's create a meter showing the current server version. To that end, create a new meter, set it's type to `Single Value Monitor`, and set it's data path to simply be `serverVersion` [[see example JSON above](https://github.com/avivcarmis/blur-monitor/wiki#example-json "see example JSON above")]. 
 The result should look like this:
 
@@ -231,13 +231,13 @@ The result should look like this:
 Note that you may add an optional prefix or suffix to the resulted value. This allows you to specify various measuring units, correncies, etc...
 
 ---
-### Managing BlurMonitor Data
+## Managing BlurMonitor Data
 BlurMonitor is a client side application. This means that no data is stored on any server. Your monitoring profiles and their configuration are stored locally using [HTML5 Web Storage](https://www.google.co.il/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiJh7rLsKzUAhVB1RoKHRIXDWMQFggmMAA&url=https%3A%2F%2Fwww.w3schools.com%2Fhtml%2Fhtml5_webstorage.asp&usg=AFQjCNEZkSNg7SD0ortJ3k-9y2RmD82lHA&sig2=OKk-0DLJKAXH0Vm6eqlrYA "HTML5 Web Storage"). That means that you cannot access your profiles from another machine, unless you've explicitly created them. To help with that, BlurMonitor allows you to import and export your data to be saved as a file or as plain text. BlurMonitor exported data is represented as JSON and it's really straightforward.
 
-###### Export BlurMonitor Data
+#### Export BlurMonitor Data
 To export BlurMonitor data, either click the export button on the login screen or on the bottom of the left menu on any other screen.
 BlurMonitor allows you to export data either as a downloaded file, or to copy the data as text. The latter may be used when sending via mail for example.
 
-###### Import BlurMonitor Data
+#### Import BlurMonitor Data
 To import data on BlurMonitor, either click the import button on the login screen or on the bottom of the left menu on any other screen.
 Then either use your exported data file, or paste your exported data text to import all profiles to the BlurMonitor app on your local machine.
