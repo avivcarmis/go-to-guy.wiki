@@ -138,9 +138,9 @@ Let's further explain each type of meter below.
 Histogram graph is probably the most popular meter when dealing with numeric values. It accumulates numeric values and generates a graph showing each values as a function of time.
 
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-graph-chart.jpg)
-[Image 6 - BlurMonitor Histogram Graph].
+[Image 7 - BlurMonitor Histogram Graph].
 
-When configuring a meter to be of type `Graph`, we first may choose the max history of the graph, meaning, what is the span of the X axis of the graph, which represents time. Then we further configure the participants of the graph. Each participant generates a single line or multiple lines in the graph, depending on the participant type. Let's show it by two examples:
+When configuring a meter to be of type `Histogram Graph`, we first may choose the max history of the graph, meaning, what is the span of the X axis of the graph, which represents time. Then we further configure the participants of the graph. Each participant generates a single line or multiple lines in the graph, depending on the participant type. Let's show it by two examples:
 - If we want to measure the execution time of our `getUserById` endpoint [see example JSON above], then we add a new participant, set it's type to be `Single Line`, give it a name (e.g. `getUserById execution time`), and then set it's participant data to it's JSON path (i.e. `endpoints`.`getUserById`.`meanExecutionTime`).
 This will generate a graph showing a single line - which represents the execution time of `getUserById` endpoint over time, and should look like that:
 ![](https://avivcarmis.github.io/blur-monitor/wiki/example-single-line-graph-participant.jpg)
@@ -163,10 +163,27 @@ Note the difference between adding multiple participants vs. adding a multiple l
 Note that a graph may inhebit both single line and multiple line participants at the same time.
 
 ###### Pie Chart
-- **Pie Chart** - showing a latest consumed numeric data in a comparison pie chart.
+Pie chart is a simple and intuitive way to visually compare numeric values in your stack.
+
+![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-pie-chart.jpg)
+[Image 8 - BlurMonitor Pie Chart].
+
+When configuring a meter to be of type `Pie Chart`, we should further configure the participants of the chart. Like with `Histogram Graph` participants, a pie chart participant may either be of type `Single Line` or `Multiple Lines`. More info on the [Histogram Graph section](https://github.com/avivcarmis/blur-monitor/wiki#histogram-graph "Histogram Graph section").
 
 ###### Data Table
-- **Data Table** - showing any latest consumed data accross multiple records.
+Data table is BlurMonitor most dynamic meter. It allows all data types (not only numeric), additionally it allows multiple entries (as the table rows), and monitoring of multiple data pieces for each entry (as the table columns).
+
+![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-data-table.jpg)
+[Image 9 - BlurMonitor Data Table].
+
+Let's show an example of spreading our whole endpoint data from the above JSON example.
+After creating a new meter, set it's type to `Data Table`. Then you should configure the following:
+- Table Collection Path - a JSON path to the collection of entries that we want each to be represented as a table row. In our case, simply the `endpoints` collection [see image 5 above].
+- Row Title Path - a JSON path from a single entry to it's corresponding title. In our case, simply the key of the entry [see image 6 above].
+- Row Title Prefix - an optional prefix to the resulted title.
+- Row Title Suffix - an optional suffix to the resulted title.
+- Columns - now we may configure the columns of the table. Let's add a new column by clicking `Add Column`. Then name our first column `Execution Time`, and choose `Column Cell Data` to simply be `meanExecutionTime` so it would show the execution time of each row. Then, let's another column, name it `Rate` and choose the path to be `meanRate`.
+The result should look like image 9 above.
 
 ###### Single Value Monitor
 - **Single Value Monitor** - showing any single value from the latest consumed data.
