@@ -135,12 +135,41 @@ That's it! Your prototype is good to go. Now let's finish configuring the meter.
 Let's further explain each type of meter below.
 
 ###### Histogram Graph
+Histogram graph is probably the most popular meter when dealing with numeric values. It accumulates numeric values and generates a graph showing each values as a function of time.
+
+![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-graph-chart.jpg)
+[Image 6 - BlurMonitor Histogram Graph].
+
+When configuring a meter to be of type `Graph`, we first may choose the max history of the graph, meaning, what is the span of the X axis of the graph, which represents time. Then we further configure the participants of the graph. Each participant generates a single line or multiple lines in the graph, depending on the participant type. Let's show it by two examples:
+- If we want to measure the execution time of our `getUserById` endpoint [see example JSON above], then we add a new participant, set it's type to be `Single Line`, give it a name (e.g. `getUserById execution time`), and then set it's participant data to it's JSON path (i.e. `endpoints`.`getUserById`.`meanExecutionTime`).
+This will generate a graph showing a single line - which represents the execution time of `getUserById` endpoint over time, and should look like that:
+![](https://avivcarmis.github.io/blur-monitor/wiki/example-single-line-graph-participant.jpg)
+- If we want to measure the execution time of all the endpoints [see example JSON above], then we add a new participant, set it's type to be `Multiple Lines`, then we configure the following:
+	- Participant Collection Path - a JSON path to the collection of entries that we want to represent in the graph. In our case, simply the `endpoints` collection [see image 5 above].
+	- Participant Title Path - a JSON path from a single entry to it's corresponding title. In our case, simply the key of the entry [see image 6 above].
+	- Optional prefix to the resulted title
+	- Optional suffix to the resulted title. In our case we may want to set it to `execution time`, so it will result in `getUserById execution time`, `updateUser execution time`, etc...
+	- Participant Data - a JSON path from a single entry to it's corresponding graph value. In our case, simply the `meanExecutionTime` key.
+The whole process should resemble the prototyping process discussed above.
+This will generate a graph showing a 2 lines - each represents the execution time it's corresponding endpoint, over time. The result should look like this:
+![](https://avivcarmis.github.io/blur-monitor/wiki/example-multiple-line-graph-participant.jpg)
+
+You may add as many participants as you like.
+Note the difference between adding multiple participants vs. adding a multiple line participant vs. prototyping this whole meter:
+- Adding multiple participants - generates a graph with multiple lines, where each single line participant is "hard-coded" into the graph. If we define a graph with two participants, each being a single line, and corresponds to a single endpoint, if we are to add a new endpoint in the future, it will *not* appear in the graph automatically.
+- Adding a multiple line participant - generates a graph with lines, each corresponds to a single endpoint, if we are to add a new endpoint in the future, it *will* appear in the graph automatically.
+- Prototyping the whole meter - if we are to prototype the meter, set it's prototype collection to be the `endpoints` collection, and add one participant of type `Single Line` which represents the execution time of the endpoint, it will result in multiple *meters*, each being a graph with one line, representing the execution time of the meter endpoint.
+
+Note that a graph may inhebit both single line and multiple line participants at the same time.
 
 ###### Pie Chart
+- **Pie Chart** - showing a latest consumed numeric data in a comparison pie chart.
 
 ###### Data Table
+- **Data Table** - showing any latest consumed data accross multiple records.
 
 ###### Single Value Monitor
+- **Single Value Monitor** - showing any single value from the latest consumed data.
 
 ---
 ### Managing BlurMonitor Data
