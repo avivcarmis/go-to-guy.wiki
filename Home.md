@@ -186,7 +186,11 @@ After creating a new meter, set it's type to `Data Table`. Then you should confi
 The result should look like image 9 above.
 
 ###### Single Value Monitor
-- **Single Value Monitor** - showing any single value from the latest consumed data.
+The simplest meter of BlurMonitor, Single Value Monitor simply shows some value from the server response. For example, let's create a meter showing the current server version. To that end, create a new meter, set it's type to `Single Value Monitor`, and set it's data path to simply be `serverVersion` [see example JSON above]. The result should look like this:
+![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-single-value-monitor.jpg)
+[Image 10 - BlurMonitor Single Value Monitor].
+
+Note that you may add an optional prefix or suffix to the resulted value. This allows you to specify various measuring units, correncies, etc...
 
 ---
 ### Managing BlurMonitor Data
