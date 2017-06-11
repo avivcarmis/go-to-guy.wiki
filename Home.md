@@ -35,8 +35,10 @@ To register a new Monitoring Profile navigate to login screen (new users should 
 When in the login screen choose the `Create Profile` option. Then you'll be prompted to customize the profile avatar, and enter a profile name. When done, you'll be navigated to start customizing the profile servers and meters.
 
 To edit or to remove an existing Monitoring profile, click the profile avatar on the top right corner and then click `Profile` [[see image 1 below](https://github.com/avivcarmis/blur-monitor/wiki#image-1 "see image 1 below")]).
+
 <a name="image-1"/>
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-log-out.jpg)
+
 [Image 1 - Log out of BlurMonitor].
 
 
