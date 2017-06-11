@@ -69,8 +69,11 @@ Additionally, let's consider we have a local server running, providing this JSON
 First, let's navigate to the edit page. BlurMonitor's edit page is where you add new servers and meters, and where you modify and remove existing ones. To navigate to this page, simply click `New Server` on the left menu, or `Edit This Server` button at the top of your server monitor page.
 
 Inside the editing page, managing of servers is done via context menu (right mouse click or long press on mobile devices) - there you're able to add, clone and remove servers to your profile [[see image 2 below](https://github.com/avivcarmis/blur-monitor/wiki#image-2 "see image 2 below")].
+
 <a name="image-2"/>
+
 ![](https://avivcarmis.github.io/blur-monitor/wiki/blur-monitor-servers-context-menu.jpg)
+
 [Image 2 - Servers context menu].
 
 Editing a server is pretty straightforward - you should name the server, specify the full path to the HTTP endpoint which produces the JSON, and set the monitoring refresh rate.
