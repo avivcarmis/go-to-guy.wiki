@@ -95,6 +95,8 @@ Once you've configured a server, it will be automatically monitored to determine
 
 [Image 4 - Server status indication, `Server 1` is up, `Server 2` is down].
 
+Servers can be disabled and enabled by right clicking them. This may be helpful when monitoring dev or local mechines that might not be up at all times, and you don't wish to be notified when they're down.
+
 Now let's move on to editing meters.
 
 
@@ -232,7 +234,7 @@ Note that you may add an optional prefix or suffix to the resulted value. This a
 
 ---
 ## Managing Go-To-Guy Data
-Go-To-Guy is a client side application. This means that no data is stored on any server. Your monitoring profiles and their configuration are stored locally using [HTML5 Web Storage](https://www.google.co.il/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiJh7rLsKzUAhVB1RoKHRIXDWMQFggmMAA&url=https%3A%2F%2Fwww.w3schools.com%2Fhtml%2Fhtml5_webstorage.asp&usg=AFQjCNEZkSNg7SD0ortJ3k-9y2RmD82lHA&sig2=OKk-0DLJKAXH0Vm6eqlrYA "HTML5 Web Storage"). That means that you cannot access your profiles from another machine, unless you've explicitly created them. To help with that, Go-To-Guy allows you to import and export your data to be saved as a file or as plain text. Go-To-Guy exported data is represented as JSON and it's really straightforward.
+Go-To-Guy is a client side application. This means that no data is stored on any server. Your monitoring profiles and their configuration are stored locally using [Chrome Storage](https://developer.chrome.com/extensions/storage "Chrome Storage"). That means that you cannot access your profiles from another machine, unless you've explicitly created them. To help with that, Go-To-Guy allows you to import and export your data to be saved as a file or as plain text. Go-To-Guy exported data is represented as JSON and it's really straightforward.
 
 #### Export Go-To-Guy Data
 To export Go-To-Guy data, either click the export button on the login screen or on the bottom of the left menu on any other screen.
