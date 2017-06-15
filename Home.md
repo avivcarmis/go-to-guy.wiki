@@ -234,7 +234,7 @@ Note that you may add an optional prefix or suffix to the resulted value. This a
 
 ---
 ## Managing Go-To-Guy Data
-Go-To-Guy is a client side application. This means that no data is stored on any server. Your monitoring profiles and their configuration are stored locally using [Chrome Storage](https://developer.chrome.com/extensions/storage "Chrome Storage"). That means that you cannot access your profiles from another machine, unless you've explicitly created them. To help with that, Go-To-Guy allows you to import and export your data to be saved as a file or as plain text. Go-To-Guy exported data is represented as JSON and it's really straightforward.
+Go-To-Guy is a client side application. This means that no data is stored on any server. Your monitoring profiles and their configuration are stored locally using [HTML5 Local Storage](https://www.w3schools.com/html/html5_webstorage.asp "HTML5 Local Storage"). That means that you cannot access your profiles from another machine, unless you've explicitly created them. To help with that, Go-To-Guy allows you to import and export your data to be saved as a file or as plain text. Go-To-Guy exported data is represented as JSON and it's really straightforward.
 
 #### Export Go-To-Guy Data
 To export Go-To-Guy data, either click the export button on the login screen or on the bottom of the left menu on any other screen.
